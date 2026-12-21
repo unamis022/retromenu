@@ -3,6 +3,8 @@ package dev.retromenu;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
@@ -88,7 +90,7 @@ public class RetroMenu implements ClientModInitializer {
         });
 
         ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> {
-            if (event.button() != 0) return false;
+            if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return false;
             for (int i = 0; i < KEYS.length; i++) {
                 if (targets[i] != null && targets[i].active
                         && inside(event.x(), event.y(), LEFT, rowY(s, i), Draw.width(LABELS[i], 1f), ROW)) {
@@ -117,7 +119,7 @@ public class RetroMenu implements ClientModInitializer {
         ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> {
             Button cancel = firstButton(s);
             int[] box = Draw.cancelBounds(s.width, s.height);
-            if (event.button() == 0 && cancel != null
+            if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && cancel != null
                     && inside(event.x(), event.y(), box[0], box[1], box[2], box[3])) {
                 cancel.onPress(event);
             }
