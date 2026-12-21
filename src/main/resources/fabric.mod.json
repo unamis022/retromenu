@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "retromenu",
+  "version": "${version}",
+  "name": "Retro Shooter Menu",
+  "description": "A mid-2000s shooter style main menu and loading boxes.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.retromenu.RetroMenu"] },
+  "mixins": ["retromenu.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
